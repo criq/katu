@@ -17,7 +17,7 @@
 		"jenssegers/agent": "@stable",
 		"lcobucci/jwt": "@stable",
 		"league/color-extractor": "@stable",
-		"league/csv": "@stable",
+		"league/csv": "^9.27",
 		"michelf/php-markdown": "@stable",
 		"mischiefcollective/colorjizz": "@stable",
 		"monolog/monolog": "@stable",

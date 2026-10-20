@@ -97,7 +97,7 @@ class CSV extends \ArrayObject
 	public function getReader(): \League\Csv\Reader
 	{
 		if (!$this->reader) {
-			$this->reader = \League\Csv\Reader::createFromPath($this->getFile())
+			$this->reader = \League\Csv\Reader::from((string)$this->getFile())
 				->setHeaderOffset(0)
 				->setDelimiter($this->getDelimiter())
 				->setEnclosure($this->getEnclosure())
@@ -110,7 +110,7 @@ class CSV extends \ArrayObject
 	public function getWriter(): \League\Csv\Writer
 	{
 		if (!$this->writer) {
-			$this->writer = \League\Csv\Writer::createFromPath($this->getFile(), "w+")
+			$this->writer = \League\Csv\Writer::from((string)$this->getFile(), "w+")
 				->setDelimiter($this->getDelimiter())
 				->setEnclosure($this->getEnclosure())
 				;

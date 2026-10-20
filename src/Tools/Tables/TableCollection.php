@@ -88,7 +88,7 @@ class TableCollection extends \ArrayObject
 					->setFilename($fileName)
 					;
 
-				$csv = \League\Csv\Reader::createFromPath((string)$file);
+				$csv = \League\Csv\Reader::from((string)$file);
 				$csv->setDelimiter(",");
 
 				// Check column counts.
