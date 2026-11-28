@@ -55,6 +55,12 @@ class EncodedPassword
 
 	public function validatePlainPassword(PlainPassword $plainPassword): bool
 	{
-		return $plainPassword->setupFromEncodedPassword($this)->getEncodedPassword() == $this->getEncoded();
+		try {
+			$candidate = (string)$plainPassword->setupFromEncodedPassword($this)->getEncodedPassword();
+		} catch (\Throwable $e) {
+			return false;
+		}
+
+		return hash_equals($this->getEncoded(), $candidate);
 	}
 }

@@ -6,6 +6,23 @@ Tag format is `{major}.YYYYMMDD.N`. For upgrading from **4.x** (PHP 7.4) to **8.
 
 ---
 
+## [8.20261128.6] - 2026-11-28
+
+### Security
+
+- `Katu\Tools\Security\EncodedPassword::validatePlainPassword()` now compares hashes using constant-time `hash_equals()` instead of loose `==`, and returns `false` on malformed encoded payloads instead of throwing.
+
+---
+
+## [8.20261128.5] - 2026-11-28
+
+### Security
+
+- Added `SameSite=Lax` default (`CookieConfig::getSameSite()`) for `Katu\Tools\Cookies\Cookie` (`persist()` / `expire()`) and `Katu\Tools\Session\Session` (`cookie_samesite`).
+- Dropped unused `aws/aws-sdk-php` dependency from `composer.json`.
+
+---
+
 ## [8.20261128.4] - 2026-11-28
 
 ### Removed
