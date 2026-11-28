@@ -11,7 +11,7 @@
 		"gregwar/cache": "@stable",
 		"guzzlehttp/guzzle": "@stable",
 		"illuminate/support": "@stable",
-		"intervention/image": "^2",
+		"intervention/image": "^2.7",
 		"ircmaxell/random-lib": "@stable",
 		"jbroadway/urlify": "@stable",
 		"jenssegers/agent": "@stable",
