@@ -198,10 +198,20 @@ PHPUnit 9 will **not** install its error handler if bootstrap already registered
 
 ## Tag changelog
 
-Add a row when you tag 8.x. Newest first.
+Full per-release notes and upgrade checklists live in [`CHANGELOG.md`](CHANGELOG.md). Summary of 8.x tags (newest first):
 
 | Tag | Date | Breaking / migrate notes |
 |-----|------|--------------------------|
+| **8.20261128.3** | 2026-11-28 | Added `CHANGELOG.md` and updated tag table (docs only) |
+| **8.20261128.2** | 2026-11-28 | Pin `intervention/image` `^2.7` so Guzzle 8 / PSR-7 3 cannot downgrade it to `2.2.2` |
+| **8.20261128.1** | 2026-11-28 | Upgrade to Twig 3 (`^3.31.1`, drop `twig/extensions`) and Google Cloud GAPIC v2 (`^0.342`); see `CHANGELOG.md` |
+| **8.20261020.1** | 2026-10-20 | `League\Csv` `Reader::from()` / `Writer::from()` (`league/csv ^9.27`) |
+| **8.20261013.3** | 2026-10-13 | Emit `gs://` for new GCS URIs; keep reading `gcs://` |
+| **8.20261013.2** | 2026-10-13 | Restrict GCS URIs to `gcs://` (superseded by `8.20261013.3`) |
+| **8.20261013.1** | 2026-10-13 | Add `TURL::getPathWithQuery()` |
+| **8.20261009.1** | 2026-10-09 | Add `WarningFlash` |
+| **8.20261002.1** | 2026-10-02 | Fold Slovak diacritics in `TString::getSearchable()` |
+| **8.20260826.1** | 2026-08-26 | Merge `Base::$_undeclaredProperties` in `Model::saveWithoutCallback()` |
 | **8.20260818.4** | 2026-08-18 | Drop unused abandoned `mandrill/mandrill` (no katu mailer used it; Bitbucket dist 404) |
 | **8.20260818.3** | 2026-08-18 | Added this file (`MIGRATION-4-TO-8.md`). No runtime change. |
 | **8.20260818.2** | 2026-08-18 | `Time` DateTime LSP + null constructor; ArrayAccess/Iterator return types; `Base::__set`/`__get` for undeclared columns; Locale `preg_match` only on strings; Sortable `str_pad` strings |

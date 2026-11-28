@@ -1030,6 +1030,7 @@ See the migration doc. Highlights: dropped `jwage/easy-csv` and `ralouphie/mimey
 ### 16.1. Core Framework Documentation
 
 - **`AGENTS.md`** - This main framework documentation
+- **`CHANGELOG.md`** - Release notes and upgrade checklists for 8.x
 - **`MIGRATION-4-TO-8.md`** - Upgrade from katu 4.x (PHP 7.4) to 8.x (PHP 8.4)
 
 ### 16.2. Framework Tools Documentation

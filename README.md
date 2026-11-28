@@ -23,9 +23,11 @@ A comprehensive PHP framework built on Slim 4, providing MVC architecture, datab
 - [Best Practices](#best-practices)
 - [Examples](#examples)
 - [Contributing](#contributing)
+- [Changelog](CHANGELOG.md)
 - [Migrating from 4.x](MIGRATION-4-TO-8.md)
 
-**Upgrading from 4.x (PHP 7.4) to 8.x (PHP 8.4):** see [`MIGRATION-4-TO-8.md`](MIGRATION-4-TO-8.md). Keep that file updated when tagging 8.x.
+**Changelog:** see [`CHANGELOG.md`](CHANGELOG.md) for 8.x release notes and breaking changes.
+**Upgrading from 4.x (PHP 7.4) to 8.x (PHP 8.4):** see [`MIGRATION-4-TO-8.md`](MIGRATION-4-TO-8.md). Keep both files updated when tagging 8.x.
 
 ## Overview
 
