@@ -18,16 +18,16 @@ final class ProfileTokenParser extends AbstractTokenParser
 		return "profile";
 	}
 
-	public function parse(Token $token)
+	public function parse(Token $token): Node
 	{
 		$lineno = $token->getLine();
-		$name = $this->parser->getExpressionParser()->parseExpression();
+		$name = $this->parser->parseExpression();
 		$stream = $this->parser->getStream();
 		$stream->expect(Token::BLOCK_END_TYPE);
 		$body = $this->parser->subparse([$this, "decideProfileEnd"], true);
 		$stream->expect(Token::BLOCK_END_TYPE);
 
-		return new ProfileNode($name, $body, $lineno, $this->getTag());
+		return new ProfileNode($name, $body, $lineno);
 	}
 
 	public function decideProfileEnd(Token $token)

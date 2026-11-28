@@ -1017,7 +1017,7 @@ return $response->getStream();
 ### 15.1. Version Compatibility
 
 - KATU **8.x** requires PHP **8.4+**. **4.x** stays PHP 7.4 (no dual support in 8.x).
-- Slim 4, PHP-DI 6, Twig 1/2 (`twig/extensions` still blocks Twig 3).
+- Slim 4, PHP-DI 6, Twig 3 (`^3.31.1`), Google Cloud GAPIC v2 (`google/cloud ^0.342`).
 
 ### 15.2. Breaking Changes (summary)
 

@@ -7,7 +7,7 @@
 		"endroid/qr-code": "4.6.1",
 		"flynsarmy/slim-monolog": "@stable",
 		"google/apiclient": "@stable",
-		"google/cloud": "@stable",
+		"google/cloud": "^0.342",
 		"gregwar/cache": "@stable",
 		"guzzlehttp/guzzle": "@stable",
 		"illuminate/support": "@stable",
@@ -40,8 +40,7 @@
 		"symfony/dom-crawler": "@stable",
 		"symfony/intl": "@stable",
 		"symfony/string": "@stable",
-		"twig/extensions": "@stable",
-		"twig/twig": "@stable",
+		"twig/twig": "^3.31.1",
 		"vlucas/phpdotenv": "@stable"
 	},
 	"minimum-stability": "dev",

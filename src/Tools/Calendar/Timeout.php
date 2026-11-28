@@ -2,22 +2,20 @@
 
 namespace Katu\Tools\Calendar;
 
-use Google\Cloud\Security\PrivateCA\V1beta1\ReusableConfig;
-
 class Timeout
 {
-	protected $timeout;
-	protected $referenceTime;
+	protected string $timeout;
+	protected ?Time $referenceTime = null;
 
-	public function __construct($timeout, ?Time $referenceTime = null)
+	public function __construct(string|int|float $timeout, ?Time $referenceTime = null)
 	{
 		$this->setTimeout($timeout);
 		$this->setReferenceTime($referenceTime);
 	}
 
-	public function setTimeout(string $value): Timeout
+	public function setTimeout(string|int|float $value): Timeout
 	{
-		$this->timeout = $value;
+		$this->timeout = (string)$value;
 
 		return $this;
 	}

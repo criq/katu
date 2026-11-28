@@ -27,11 +27,11 @@ Sibling first-party packages (`criq/sexy`, `criq/fatty`, `criq/effekt`, `criq/fo
 
 Leave these for a later pass unless you are ready to take them on:
 
-- Twig 3, Symfony 6, PHP-DI 7, PHPUnit 10, Monolog 3
+- Symfony 6, PHP-DI 7, PHPUnit 10, Monolog 3
 - PHP 8 *syntax* modernization in app or katu (`match`, enums, property promotion, typed properties)
 - Cutting production over before a soak on a non-www instance
 
-katu 8 still requires **PHP-DI ^6** and **Twig 1/2** (`twig/extensions`). That **blocks Twig 3** until those requires change.
+katu 8 requires **PHP-DI ^6**, **Twig 3** (`^3.31.1`, `twig/extensions` removed), and **Google Cloud GAPIC v2** (`google/cloud ^0.342`).
 
 ---
 

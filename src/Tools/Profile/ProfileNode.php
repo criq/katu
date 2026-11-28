@@ -2,20 +2,22 @@
 
 namespace Katu\Tools\Profile;
 
+use Twig\Attribute\YieldReady;
 use Twig\Compiler;
 use Twig\Node\Node;
 
 /**
  * @internal
  */
+#[YieldReady]
 final class ProfileNode extends Node
 {
-	public function __construct(Node $name, Node $body, int $lineno, ?string $tag = null)
+	public function __construct(Node $name, Node $body, int $lineno)
 	{
 		parent::__construct([
 			"name" => $name,
 			"body" => $body,
-		], [], $lineno, $tag);
+		], [], $lineno);
 	}
 
 	public function compile(Compiler $compiler)

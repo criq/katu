@@ -2,7 +2,15 @@
 
 namespace Katu\Config\ThirdParty\Google;
 
-use Google\Cloud\SecretManager\V1\SecretManagerServiceClient;
+use Google\Auth\Credentials\ServiceAccountCredentials;
+use Google\Cloud\SecretManager\V1\AccessSecretVersionRequest;
+use Google\Cloud\SecretManager\V1\AddSecretVersionRequest;
+use Google\Cloud\SecretManager\V1\Client\SecretManagerServiceClient;
+use Google\Cloud\SecretManager\V1\CreateSecretRequest;
+use Google\Cloud\SecretManager\V1\GetSecretRequest;
+use Google\Cloud\SecretManager\V1\Replication;
+use Google\Cloud\SecretManager\V1\Replication\Automatic;
+use Google\Cloud\SecretManager\V1\Secret;
 use Google\Cloud\SecretManager\V1\SecretPayload;
 use Katu\Cache\General as SharedCache;
 use Katu\Files\File;
@@ -79,8 +87,12 @@ class SecretManagerConfig extends \Katu\Config\Config
 	public function getClient(): SecretManagerServiceClient
 	{
 		if (!self::$client) {
+			$credentials = new ServiceAccountCredentials(
+				["https://www.googleapis.com/auth/cloud-platform"],
+				\Katu\Files\Formats\JSON::decodeAsArray($this->getServiceAccountFile()->get())
+			);
 			self::$client = new SecretManagerServiceClient([
-				"credentials" => $this->getServiceAccountFile()->getPath(),
+				"credentials" => $credentials,
 			]);
 		}
 
@@ -102,8 +114,8 @@ class SecretManagerConfig extends \Katu\Config\Config
 				static::buildCacheTimeout(),
 				function () use ($name, $version) {
 					$client = $this->getClient();
-					$versionName = $client->secretVersionName($this->getProjectId(), $name, $version);
-					$response = $client->accessSecretVersion($versionName);
+					$versionName = SecretManagerServiceClient::secretVersionName($this->getProjectId(), $name, $version);
+					$response = $client->accessSecretVersion(AccessSecretVersionRequest::build($versionName));
 
 					return $response->getPayload()->getData();
 				}
@@ -143,29 +155,29 @@ class SecretManagerConfig extends \Katu\Config\Config
 			\App\App::getLogger(new TIdentifier(__CLASS__, __FUNCTION__, "shared-cache-clear"))->error($e);
 		}
 
-		$secretName = $this->getClient()->secretName($this->getProjectId(), $name);
+		$secretName = SecretManagerServiceClient::secretName($this->getProjectId(), $name);
 
 		try {
-			$this->getClient()->getSecret($secretName);
+			$this->getClient()->getSecret(GetSecretRequest::build($secretName));
 		} catch (\Google\ApiCore\ApiException $e) {
-			if ((\Katu\Files\Formats\JSON::decodeAsArray($e->getMessage())["status"] ?? null) == "NOT_FOUND") {
+			if ($e->getStatus() === "NOT_FOUND" || (\Katu\Files\Formats\JSON::decodeAsArray($e->getMessage())["status"] ?? null) == "NOT_FOUND") {
 				$parent = "projects/{$this->getProjectId()}";
 				$secretId = $name;
 
-				$secret = new \Google\Cloud\SecretManager\V1\Secret;
-				$secret->setReplication(new \Google\Cloud\SecretManager\V1\Replication([
-					"automatic" => new \Google\Cloud\SecretManager\V1\Replication\Automatic(),
+				$secret = new Secret;
+				$secret->setReplication(new Replication([
+					"automatic" => new Automatic(),
 				]));
 
-				$this->getClient()->createSecret($parent, $secretId, $secret);
+				$this->getClient()->createSecret(CreateSecretRequest::build($parent, $secretId, $secret));
 			} else {
 				throw $e;
 			}
 		}
 
-		return $this->getClient()->addSecretVersion($secretName, new SecretPayload([
+		return $this->getClient()->addSecretVersion(AddSecretVersionRequest::build($secretName, new SecretPayload([
 			"data" => $value,
-		]))->getName();
+		])))->getName();
 	}
 
 	private static function buildCacheIdentifier(string $name, string $version): TIdentifier
