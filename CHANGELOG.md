@@ -6,6 +6,18 @@ Tag format is `{major}.YYYYMMDD.N`. For upgrading from **4.x** (PHP 7.4) to **8.
 
 ---
 
+## [8.20261128.4] - 2026-11-28
+
+### Removed
+
+- Dropped unused abandoned dependencies `mtdowling/cron-expression` and `oscarotero/psr7-middlewares` from `composer.json` (neither was referenced anywhere in `criq/katu`).
+
+### Upgrade notes for consuming apps
+
+- If your app relied on `mtdowling/cron-expression` or `oscarotero/psr7-middlewares` transitively, require `dragonmantank/cron-expression` or `middlewares/*` directly in the app's `composer.json`.
+
+---
+
 ## [8.20261128.3] - 2026-11-28
 
 ### Documentation
