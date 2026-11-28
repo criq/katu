@@ -31,6 +31,7 @@ class Session
 			"cookie_httponly" => $cookieConfig->getIsHTTPOnly(),
 			"cookie_lifetime" => $cookieConfig->getLifetime(),
 			"cookie_path" => $cookieConfig->getPath(),
+			"cookie_samesite" => $cookieConfig->getSameSite(),
 			"cookie_secure" => $cookieConfig->getIsSecure(),
 			"gc_maxlifetime" => $cookieConfig->getLifetime(),
 			"name" => $sessionConfig->getName(),

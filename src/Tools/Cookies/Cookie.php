@@ -89,16 +89,24 @@ class Cookie
 		return \App\App::getCookieConfig()->getIsHTTPOnly();
 	}
 
+	public function getSameSite(): string
+	{
+		return \App\App::getCookieConfig()->getSameSite();
+	}
+
 	public function persist(): bool
 	{
 		return setcookie(
 			$this->getKey(),
-			$this->getValue(),
-			$this->getTimestampExpires(),
-			$this->getPath(),
-			$this->getDomain(),
-			$this->getIsSecure(),
-			$this->getIsHttpOnly(),
+			(string)$this->getValue(),
+			[
+				"expires" => (int)$this->getTimestampExpires(),
+				"path" => $this->getPath(),
+				"domain" => $this->getDomain(),
+				"secure" => $this->getIsSecure(),
+				"httponly" => $this->getIsHttpOnly(),
+				"samesite" => $this->getSameSite(),
+			],
 		);
 	}
 
@@ -107,11 +115,14 @@ class Cookie
 		return setcookie(
 			$this->getKey(),
 			"",
-			(new Time("- 1 year"))->getTimestamp(),
-			$this->getPath(),
-			$this->getDomain(),
-			$this->getIsSecure(),
-			$this->getIsHttpOnly(),
+			[
+				"expires" => (new Time("- 1 year"))->getTimestamp(),
+				"path" => $this->getPath(),
+				"domain" => $this->getDomain(),
+				"secure" => $this->getIsSecure(),
+				"httponly" => $this->getIsHttpOnly(),
+				"samesite" => $this->getSameSite(),
+			],
 		);
 	}
 }

@@ -28,4 +28,9 @@ class CookieConfig extends \Katu\Config\Config
 	{
 		return 86400 * 365;
 	}
+
+	public function getSameSite(): string
+	{
+		return "Lax";
+	}
 }
