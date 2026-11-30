@@ -6,6 +6,14 @@ Tag format is `{major}.YYYYMMDD.N`. For upgrading from **4.x** (PHP 7.4) to **8.
 
 ---
 
+## [8.20261130.2] - 2026-11-30
+
+### Fixed
+
+- Restored `"aws/aws-sdk-php": "^3.337"` dependency in `composer.json` (required by `Katu\Tools\Emails\Services\AmazonSESService`, which was inadvertently broken when `8.20261128.5` dropped it).
+
+---
+
 ## [8.20261130.1] - 2026-11-30
 
 ### Fixed

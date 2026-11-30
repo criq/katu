@@ -202,6 +202,10 @@ Full per-release notes and upgrade checklists live in [`CHANGELOG.md`](CHANGELOG
 
 | Tag | Date | Breaking / migrate notes |
 |-----|------|--------------------------|
+| **8.20261130.2** | 2026-11-30 | Restore `aws/aws-sdk-php` (`^3.337`), required by `AmazonSESService` |
+| **8.20261130.1** | 2026-11-30 | Reconnect and retry PDO query on MySQL 4031 inactivity timeout |
+| **8.20261128.6** | 2026-11-28 | Constant-time `hash_equals()` in `EncodedPassword::validatePlainPassword()` |
+| **8.20261128.5** | 2026-11-28 | `SameSite=Lax` cookie/session default (`CookieConfig::getSameSite()`); dropped `aws/aws-sdk-php` (restored in `8.20261130.2`) |
 | **8.20261128.4** | 2026-11-28 | Drop unused abandoned `mtdowling/cron-expression` and `oscarotero/psr7-middlewares` |
 | **8.20261128.3** | 2026-11-28 | Added `CHANGELOG.md` and updated tag table (docs only) |
 | **8.20261128.2** | 2026-11-28 | Pin `intervention/image` `^2.7` so Guzzle 8 / PSR-7 3 cannot downgrade it to `2.2.2` |
