@@ -6,6 +6,14 @@ Tag format is `{major}.YYYYMMDD.N`. For upgrading from **4.x** (PHP 7.4) to **8.
 
 ---
 
+## [8.20261130.1] - 2026-11-30
+
+### Fixed
+
+- `Katu\PDO\Query::getResult()` now reconnects and retries once on MySQL 8.0 inactivity timeout (`4031`, `ER_CLIENT_INTERACTION_TIMEOUT`) in addition to `2006` (`CR_SERVER_GONE_ERROR`), via `Query::isReconnectableError()`.
+
+---
+
 ## [8.20261128.6] - 2026-11-28
 
 ### Security

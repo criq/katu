@@ -178,6 +178,11 @@ class Query
 		return $this;
 	}
 
+	public static function isReconnectableError(Exception $error): bool
+	{
+		return in_array((int)$error->getCode(), [2006, 4031], true);
+	}
+
 	public function getResult(): Result
 	{
 		if (!$this->result) {
@@ -194,8 +199,8 @@ class Query
 				$error = Exception::createFromErrorInfo($statement->errorInfo());
 			}
 
-			// MySQL server has gone away — reconnect and retry once.
-			if ($error->getCode() == 2006) {
+			// MySQL server has gone away (2006) or disconnected due to inactivity (4031) — reconnect and retry once.
+			if (static::isReconnectableError($error)) {
 				$this->getConnection()->reconnect();
 				$this->statement = null;
 				$statement = $this->getStatement();
