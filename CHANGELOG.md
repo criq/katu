@@ -6,6 +6,14 @@ Tag format is `{major}.YYYYMMDD.N`. For upgrading from **4.x** (PHP 7.4) to **8.
 
 ---
 
+## [8.20261201.1] - 2026-12-01
+
+### Changed
+
+- `Katu\Tools\Rest\RestResponse::getStream(bool $pretty = false)` now encodes compact JSON via `getInlineJSON()` (without `JSON_PRETTY_PRINT`) by default; pass `$pretty = true` to retain `JSON_PRETTY_PRINT` output. `getJSON()` continues to return pretty-printed JSON.
+
+---
+
 ## [8.20261130.2] - 2026-11-30
 
 ### Fixed

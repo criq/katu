@@ -61,8 +61,8 @@ class RestResponse
 		return \Katu\Files\Formats\JSON::encodeInline($this->getResponse());
 	}
 
-	public function getStream(): StreamInterface
+	public function getStream(bool $pretty = false): StreamInterface
 	{
-		return \GuzzleHttp\Psr7\Utils::streamFor($this->getJSON());
+		return \GuzzleHttp\Psr7\Utils::streamFor($pretty ? $this->getJSON() : $this->getInlineJSON());
 	}
 }

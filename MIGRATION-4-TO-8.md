@@ -202,6 +202,7 @@ Full per-release notes and upgrade checklists live in [`CHANGELOG.md`](CHANGELOG
 
 | Tag | Date | Breaking / migrate notes |
 |-----|------|--------------------------|
+| **8.20261201.1** | 2026-12-01 | `RestResponse::getStream(bool $pretty = false)` defaults to compact JSON (`getInlineJSON()`, no `JSON_PRETTY_PRINT`) |
 | **8.20261130.2** | 2026-11-30 | Restore `aws/aws-sdk-php` (`^3.337`), required by `AmazonSESService` |
 | **8.20261130.1** | 2026-11-30 | Reconnect and retry PDO query on MySQL 4031 inactivity timeout |
 | **8.20261128.6** | 2026-11-28 | Constant-time `hash_equals()` in `EncodedPassword::validatePlainPassword()` |

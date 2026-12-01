@@ -43,7 +43,7 @@ public function getPayload()
 public function getResponse()
 public function getJSON(): \Katu\Types\TJSON
 public function getInlineJSON(): \Katu\Types\TJSON
-public function getStream(): \Psr\Http\Message\StreamInterface
+public function getStream(bool $pretty = false): \Psr\Http\Message\StreamInterface
 ```
 
 **Key Features:**
